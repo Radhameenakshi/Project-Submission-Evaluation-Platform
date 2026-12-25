@@ -61,10 +61,27 @@ All routes except health and auth require `Authorization: Bearer <token>`.
 - `submissions.project + status + createdAt`: evaluator review queues.
 - `submissions.student + createdAt`: student submission history.
 
-## File storage note
+## Design decisions
 
-This starter stores uploads in a local `uploads/` folder and records file metadata in MongoDB. For production, use private object storage (such as S3 or equivalent), malware scanning, signed download URLs, retention controls and stricter file-content validation. Do not expose the uploads folder publicly.
+- **Role safety:** public registration always creates a `student`; evaluator and admin accounts are provisioned directly in the database so nobody can grant themselves privileged access.
+- **File uploads:** only ZIP, PDF, DOC and DOCX files up to 20 MB are accepted, and files are stored under randomized names.
+- **Duplicate prevention:** a unique compound index allows one submission per student per project.
 
-## Production hardening still required
+## Screenshots
 
-Add automated tests, pagination, audit logs, password reset, admin provisioning, secure file download authorization, malware scanning, object storage, deployment configuration and a privacy/retention policy before production use.
+<!-- Add Postman screenshots of the main flows here, for example:
+![Student submission](docs/screenshots/submit.png)
+![Evaluator scoring](docs/screenshots/evaluate.png)
+-->
+
+## Roadmap
+
+- Automated tests
+- Pagination and a project search endpoint
+- Private object storage (such as S3), signed download URLs and malware scanning
+- Audit logs, password reset and admin provisioning
+- Deployment configuration
+
+## Author
+
+Radha Meenakshi — [GitHub](https://github.com/Radhameenakshi)
